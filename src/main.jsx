@@ -1,0 +1,100 @@
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route, Link, NavLink, useLocation, useParams } from 'react-router-dom';
+import { ArrowUpRight, ArrowRight, Menu, X, MapPin, Waves, Fish, Mountain, Bird, Compass, Instagram, Facebook, Phone, Mail, ChevronDown } from 'lucide-react';
+import './styles.css';
+import GoogleReviews from './components/GoogleReviews.jsx';
+
+const WA_NUMBER = ''; // Add the property's WhatsApp number in international format, digits only.
+const googleReviews = {
+  bhikiyasain: 'https://maps.app.goo.gl/1TqPAYr9scKQxD6K6',
+  pancheshwar: 'https://maps.app.goo.gl/LtXdtLu2QQN15xfR6'
+};
+const waLink = (message = 'Hello! I would like to enquire about a stay at Wild Water Creek.') =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+const photos = {
+  hero: '/images/home-hero-tent.jpeg',
+  homeRiver: '/images/home-river-panorama.jpeg',
+  bhikiyasain: [
+    '/images/bhikiyasain-riverside-camp.jpeg',
+    '/images/bhikiyasain-river-valley.jpeg',
+    '/images/bhikiyasain-camp-day.jpeg',
+    '/images/bhikiyasain-night-camp.jpeg',
+    '/images/bhikiyasain-river-view.jpeg'
+  ],
+  pancheshwar: [
+    '/images/pancheshwar-riverside-camps.jpeg',
+    '/images/pancheshwar-tent-exterior.jpeg',
+    '/images/pancheshwar-tent-interior.jpeg',
+    '/images/pancheshwar-campfire.jpeg',
+    '/images/pancheshwar-garden-flowers.jpeg'
+  ],
+  mahseer: [
+    '/images/golden-mahseer-family-catch.jpeg',
+    '/images/golden-mahseer-angler-catch.jpeg',
+    '/images/golden-mahseer-river-catch.jpeg',
+    '/images/golden-mahseer-angling-team.jpeg'
+  ],
+  goonch: [
+    '/images/goonch-expedition-angler-closeup.jpeg',
+    '/images/goonch-expedition-large-catch.jpeg',
+    '/images/goonch-expedition-river-catch.jpeg',
+    '/images/goonch-expedition-team-catch.jpeg'
+  ],
+  trek: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1400&q=85',
+  bird: 'https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&fit=crop&w=1400&q=85',
+  forest: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=85'
+};
+const posts = [
+  { slug: 'golden-mahseer-of-the-himalayas', category: 'ANGLING', date: 'October 12, 2026', title: 'The Golden Mahseer: A legendary fish of Himalayan rivers', excerpt: 'Discover the remarkable fish that draws anglers to the clear, fast-flowing rivers of the Kumaon Himalaya.', image: photos.mahseer[2], body: 'The Golden Mahseer is one of the most iconic freshwater game fish of the Himalayan river systems. Revered for its strength, speed and beauty, it has inspired generations of anglers. A thoughtful fishing journey is about much more than the catch: it is about reading the river, respecting local knowledge and leaving the habitat undisturbed.' },
+  { slug: 'planning-a-goonch-expedition', category: 'EXPEDITIONS', date: 'September 24, 2026', title: 'Planning a Goonch expedition on the river', excerpt: 'A practical introduction to preparing for a river expedition, from the right mindset to local guidance.', image: photos.goonch[1], body: 'A Goonch expedition is a serious wilderness experience that calls for patience, preparation and respect for the river. Conditions can change quickly, so trips should be planned with experienced local guides, suitable equipment and a clear safety briefing. The best memories come from a responsible approach to the landscape.' },
+  { slug: 'slow-travel-in-the-kumaon-hills', category: 'TRAVEL', date: 'August 18, 2026', title: 'Slow travel in the Kumaon hills', excerpt: 'Trade hurried itineraries for riverside mornings, village trails and time outdoors.', image: photos.homeRiver, body: 'The Kumaon hills reward travellers who slow down. Follow a forest trail, spend an afternoon beside the river, watch the light change across the ridgelines and make room for conversations with local people. A slower pace makes the landscape feel closer and more memorable.' },
+  { slug: 'a-beginners-guide-to-river-birding', category: 'WILDLIFE', date: 'July 06, 2026', title: 'A beginner’s guide to birding beside Himalayan rivers', excerpt: 'What to look and listen for when exploring the rich habitats around a mountain river.', image: photos.bird, body: 'River corridors are lively habitats. Early mornings are often rewarding for birdwatching, when calls carry across the water and activity gathers along the banks. Carry binoculars if you have them, keep a respectful distance and avoid disturbing nesting or feeding areas.' }
+];
+const experiences = [
+  { icon: Fish, title: 'Golden Mahseer Fishing', desc: 'Explore the legendary game-fishing waters of the Himalayan foothills.', img: photos.mahseer[1] },
+  { icon: Waves, title: 'Goonch Expedition', desc: 'A guided river adventure for anglers drawn to powerful, wild waters.', img: photos.goonch[1] },
+  { icon: Mountain, title: 'Hiking & Trekking', desc: 'Find quiet trails, hillside viewpoints and paths through forest country.', img: photos.homeRiver },
+  { icon: Bird, title: 'Birding & Nature', desc: 'Take time to discover the birdlife and rich riverine ecosystem.', img: photos.pancheshwar[4] }
+];
+function Header() {
+  const [open, setOpen] = React.useState(false); const loc = useLocation();
+  React.useEffect(() => setOpen(false), [loc]);
+  return <header className="header"><div className="nav-wrap"><Link to="/" className="brand" aria-label="Wild Water Creek home"><img className="brand-logo" src="/images/wild-water-creek-logo.png" alt="Wild Water Creek — Elevate Your Adventure" /></Link>
+    <button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
+    <nav className={open ? 'nav open' : 'nav'}><NavLink to="/">Home</NavLink><NavLink to="/bhikiyasain">Bhikiyasain</NavLink><NavLink to="/pancheshwar">Pancheshwar</NavLink><NavLink to="/experiences">Experiences</NavLink><NavLink to="/journal">Journal</NavLink><a className="nav-cta" href={waLink()} target="_blank" rel="noreferrer">Enquire now <ArrowUpRight size={16} /></a></nav></div></header>
+}
+function Footer() { return <footer className="footer"><div className="footer-top"><div><Link to="/" className="brand footer-brand" aria-label="Wild Water Creek home"><img className="brand-logo" src="/images/wild-water-creek-logo.png" alt="Wild Water Creek — Elevate Your Adventure" /></Link><p className="footer-intro">Find your way back to the river. Two unique Himalayan settings, one unforgettable wilderness experience.</p></div><div><h4>EXPLORE</h4><Link to="/bhikiyasain">Bhikiyasain</Link><Link to="/pancheshwar">Pancheshwar</Link><Link to="/experiences">Experiences</Link><Link to="/journal">Journal</Link></div><div><h4>GET IN TOUCH</h4><a href={waLink()} target="_blank" rel="noreferrer">WhatsApp enquiries</a><a href="mailto:hello@wildwatercreek.com">hello@wildwatercreek.com</a><span>Uttarakhand, India</span></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Wild Water Creek. All rights reserved.</span><span>Travel gently. Leave no trace.</span></div></footer> }
+function WhatsApp() { return <a className="wa-float" href={waLink()} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><Phone size={19} /><span>Book on WhatsApp</span></a> }
+function Layout({ children }) { return <><Header />{children}<Footer /><WhatsApp /></> }
+function Eyebrow({ children }) { return <div className="eyebrow"><span />{children}</div> }
+function SectionHead({ eyebrow, title, copy, center = false }) { return <div className={`section-head ${center ? 'center' : ''}`}><Eyebrow>{eyebrow}</Eyebrow><h2>{title}</h2>{copy && <p>{copy}</p>}</div> }
+function Home() {
+  return <Layout><main>
+    <section className="hero" style={{ backgroundImage: `linear-gradient(90deg,rgba(9,20,14,.78),rgba(9,20,14,.18)),url(${photos.hero})` }}><div className="hero-content"><Eyebrow>HIMALAYAN RIVER RETREATS · UTTARAKHAND</Eyebrow><h1>Where the river<br /><em>calls you back.</em></h1><p>Two extraordinary riverside escapes. A world of wild water, legendary fish and unforgettable journeys.</p><div className="hero-actions"><Link className="btn btn-light" to="/experiences">Explore experiences <ArrowUpRight size={17} /></Link><a className="text-link light" href={waLink()} target="_blank" rel="noreferrer">Plan your stay <ArrowRight size={17} /></a></div></div><div className="hero-note"><span>29° N · THE KUMAON HIMALAYA</span><span>RIVER. WILDERNESS. YOU.</span></div></section>
+    <section className="intro section-pad"><div className="intro-aside"><Eyebrow>THE WILD WATER CREEK STORY</Eyebrow><span className="vertical-note">A DIFFERENT KIND OF GETAWAY</span></div><div className="intro-main"><h2>Not just a place to stay.<br /><em>A reason to explore.</em></h2><p>Set against the living rivers and rugged landscapes of Uttarakhand, Wild Water Creek brings together two distinctive properties for people who feel most at home outdoors. Come for the angling. Stay for the stillness, the trails and the stories the river carries.</p><Link className="under-link" to="/experiences">Discover our experiences <ArrowUpRight size={16} /></Link></div></section>
+    <section className="home-river-feature"><img src={photos.homeRiver} alt="Himalayan river winding through forested hills" /><div className="home-river-caption"><Eyebrow>THE LANDSCAPE THAT BRINGS US HERE</Eyebrow><h2>Follow the river.<br /><em>Find your wild.</em></h2><p>Clear mountain water, forested slopes and days shaped by the rhythm of the river.</p></div></section>
+    <section className="properties section-pad"><SectionHead eyebrow="TWO RIVERSIDE SETTINGS" title="Choose your river escape" copy="Two locations, two distinct moods — connected by a shared love for the outdoors." /><div className="property-grid">
+      <article className="property-card"><div className="property-image"><img src={photos.bhikiyasain[1]} /><span className="image-index">01 / 02</span></div><div className="property-info"><div><span className="property-tag">BHIKIYASAIN · UTTARAKHAND</span><h3>Wild Water Creek<br /><em>Bhikiyasain</em></h3><p>A peaceful base for exploring Kumaon's rivers, hills and celebrated Golden Mahseer waters.</p><Link className="under-link" to="/bhikiyasain">Explore Bhikiyasain <ArrowUpRight size={16} /></Link></div><MapPin size={20} /></div></article>
+      <article className="property-card"><div className="property-image"><img src={photos.pancheshwar[0]} /><span className="image-index">02 / 02</span></div><div className="property-info"><div><span className="property-tag">PANCHESHWAR · UTTARAKHAND</span><h3>Wild Water Creek<br /><em>Pancheshwar</em></h3><p>A remote-feeling riverside escape near the meeting of Himalayan waters and wild landscapes.</p><Link className="under-link" to="/pancheshwar">Explore Pancheshwar <ArrowUpRight size={16} /></Link></div><MapPin size={20} /></div></article></div></section>
+    <section className="experience-band"><div className="experience-image"><img src={photos.forest} /></div><div className="experience-copy"><Eyebrow>BEYOND THE ORDINARY</Eyebrow><h2>Follow your<br /><em>wild side.</em></h2><p>Whether you come to cast a line, follow a mountain trail or simply listen to the river, there is always more to discover.</p><Link className="btn btn-outline-light" to="/experiences">Explore all experiences <ArrowUpRight size={17} /></Link></div></section>
+    <section className="experiences section-pad"><SectionHead eyebrow="MAKE IT YOUR ADVENTURE" title="Experiences that stay with you" copy="Get closer to the landscape through thoughtful, locally guided outdoor experiences." /><div className="experience-grid">{experiences.map((e, i) => <Link to="/experiences" className="experience-card" key={e.title}><div className="exp-img"><img src={e.img} /><span>0{i + 1}</span></div><div className="exp-meta"><e.icon size={19} /><ArrowUpRight size={17} /></div><h3>{e.title}</h3><p>{e.desc}</p></Link>)}</div></section>
+    <section className="journal-preview section-pad"><div className="journal-head"><SectionHead eyebrow="FIELD NOTES & STORIES" title="From the journal" copy="Stories, inspiration and useful guides for your next river escape." /><Link className="under-link desktop-link" to="/journal">Visit the journal <ArrowUpRight size={16} /></Link></div><div className="blog-grid">{posts.slice(0, 3).map(p => <BlogCard post={p} key={p.slug} />)}</div><Link className="under-link mobile-link" to="/journal">Visit the journal <ArrowUpRight size={16} /></Link></section>
+    <GoogleReviews /><section className="closing-cta"><Eyebrow>YOUR NEXT CHAPTER STARTS HERE</Eyebrow><h2>The river is waiting.</h2><p>Tell us what kind of escape you have in mind. We’ll help you plan the rest.</p><a className="btn btn-light" href={waLink('Hello Wild Water Creek, I would like to plan a trip.')} target="_blank" rel="noreferrer">Start a conversation <ArrowUpRight size={17} /></a></section>
+  </main></Layout>
+}
+function Property({ place }) {
+  const isB = place === 'bhikiyasain'; const name = isB ? 'Bhikiyasain' : 'Pancheshwar'; const gallery = isB ? photos.bhikiyasain : photos.pancheshwar; const img = gallery[0]; return <Layout><main><section className="subhero" style={{ backgroundImage: `linear-gradient(90deg,rgba(10,23,16,.75),rgba(10,23,16,.12)),url(${img})` }}><div className="subhero-content"><Eyebrow>WILD WATER CREEK · UTTARAKHAND</Eyebrow><h1>{name}<br /><em>{isB ? 'River country' : 'Where waters meet'}</em></h1><p>{isB ? 'A welcoming riverside base for Golden Mahseer fishing, forest trails and slow days in the Kumaon hills.' : 'A wild and scenic setting for river adventures, fishing journeys and time immersed in nature.'}</p><a className="btn btn-light" href={waLink(`Hello, I am interested in staying at Wild Water Creek ${name}.`)} target="_blank" rel="noreferrer">Enquire about this property <ArrowUpRight size={17} /></a></div></section>
+    <section className="property-story section-pad"><div><Eyebrow>YOUR BASE BY THE WATER</Eyebrow><h2>Come for the river.<br /><em>Stay for everything else.</em></h2></div><div><p>Wild Water Creek {name} is designed for travellers who want to experience the outdoors at their own pace. Wake to the sounds of the river, spend the day exploring the surrounding landscape and return to a place that feels connected to its setting.</p><p>Whether you are planning an angling-focused trip, a nature escape or a few unhurried days in the hills, our team can help you shape your stay.</p><div className="detail-pills"><span><Waves /> Riverside setting</span><span><Compass /> Guided experiences</span><span><Mountain /> Outdoor escapes</span></div></div></section>
+    <section className="property-gallery">{gallery.slice(1, 4).map((photo, i) => <img src={photo} key={i} alt={`${name} property view ${i + 1}`} />)}</section><GoogleReviews place={place} />
+    <section className="section-pad"><SectionHead eyebrow="MAKE THE MOST OF YOUR STAY" title="Explore the outdoors" copy="Ask our team about seasonal conditions, local guides and experiences available during your visit." /><div className="mini-exp-grid">{experiences.map(e => <div className="mini-exp" key={e.title}><e.icon /><h3>{e.title}</h3><p>{e.desc}</p></div>)}</div></section>
+    <section className="closing-cta"><Eyebrow>PLAN YOUR VISIT</Eyebrow><h2>Make room for the wild.</h2><p>Share your dates and what you would love to experience.</p><a className="btn btn-light" href={waLink(`Hello, I would like to enquire about Wild Water Creek ${name}.`)} target="_blank" rel="noreferrer">Book via WhatsApp <ArrowUpRight size={17} /></a></section></main></Layout>
+}
+
+
+function Experiences() { return <Layout><main><section className="page-hero"><Eyebrow>THE OUTDOORS, UP CLOSE</Eyebrow><h1>Find your kind<br /><em>of adventure.</em></h1><p>From legendary Himalayan fishing waters to quiet forest trails, experience the landscape with curiosity and care.</p></section><section className="experience-list section-pad">{experiences.map((e, i) => <article className={`experience-row ${i % 2 ? 'reverse' : ''}`} key={e.title}><div className="experience-row-img"><img src={e.img} /></div><div className="experience-row-copy"><Eyebrow>EXPERIENCE 0{i + 1}</Eyebrow><e.icon size={26} /><h2>{e.title}</h2><p>{e.desc} Our team can help you understand what is possible during your dates and connect you with local expertise where available.</p><a className="under-link" href={waLink(`Hello, I would like to know more about ${e.title} at Wild Water Creek.`)} target="_blank" rel="noreferrer">Ask about this experience <ArrowUpRight size={16} /></a></div></article>)}</section><section className="fishing-showcase section-pad"><SectionHead eyebrow="REAL MOMENTS ON THE RIVER" title="Fishing stories, lived here" copy="A glimpse of Golden Mahseer fishing and Goonch expeditions at Wild Water Creek." /><div className="fishing-photo-grid">{[...photos.mahseer, ...photos.goonch].map((photo, i) => <img src={photo} alt={i < 4 ? 'Golden Mahseer fishing at Wild Water Creek' : 'Goonch expedition at Wild Water Creek'} key={photo} />)}</div></section><section className="closing-cta"><Eyebrow>BUILD YOUR OWN ADVENTURE</Eyebrow><h2>What brings you to the river?</h2><p>Tell us what you have in mind and we’ll help you explore the possibilities.</p><a className="btn btn-light" href={waLink()} target="_blank" rel="noreferrer">Talk to our team <ArrowUpRight size={17} /></a></section></main></Layout> }
+function BlogCard({ post }) { return <Link className="blog-card" to={`/journal/${post.slug}`}><div className="blog-img"><img src={post.image} /><span>{post.category}</span></div><div className="blog-date">{post.date}</div><h3>{post.title}</h3><p>{post.excerpt}</p><span className="read-link">Read story <ArrowUpRight size={15} /></span></Link> }
+function Journal() { return <Layout><main><section className="page-hero"><Eyebrow>THE WILD WATER CREEK JOURNAL</Eyebrow><h1>Notes from<br /><em>the river.</em></h1><p>Field notes, fishing stories, travel inspiration and guides to the wild places we love.</p></section><section className="section-pad journal-page"><div className="blog-grid">{posts.map(p => <BlogCard post={p} key={p.slug} />)}</div></section></main></Layout> }
+function Article() { const { slug } = useParams(); const post = posts.find(p => p.slug === slug); if (!post) return <Layout><section className="page-hero"><h1>Story not found</h1><Link to="/journal">Back to journal</Link></section></Layout>; return <Layout><main><section className="article-hero" style={{ backgroundImage: `linear-gradient(0deg,rgba(9,20,14,.75),rgba(9,20,14,.08)),url(${post.image})` }}><div><Eyebrow>{post.category} · {post.date}</Eyebrow><h1>{post.title}</h1></div></section><article className="article-body"><Link className="under-link" to="/journal">← Back to journal</Link><p className="article-lead">{post.excerpt}</p><p>{post.body}</p><p>At Wild Water Creek, we believe the best outdoor experiences begin with respect: for the river, for local communities and for the wildlife that makes this landscape special. Plan thoughtfully, travel lightly and leave the place as beautiful as you found it.</p><div className="article-cta"><h3>Inspired to plan a river escape?</h3><a className="btn btn-dark" href={waLink()} target="_blank" rel="noreferrer">Enquire on WhatsApp <ArrowUpRight size={16} /></a></div></article></main></Layout> }
+function App() { return <BrowserRouter><Routes><Route path="/" element={<Home />} /><Route path="/bhikiyasain" element={<Property place="bhikiyasain" />} /><Route path="/pancheshwar" element={<Property place="pancheshwar" />} /><Route path="/experiences" element={<Experiences />} /><Route path="/journal" element={<Journal />} /><Route path="/journal/:slug" element={<Article />} /></Routes></BrowserRouter> }
+createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
