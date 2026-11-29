@@ -77,3 +77,5 @@
  .all-google-reviews>div{display:grid;grid-template-columns:1fr}
  .all-google-reviews .btn{justify-content:space-between}
 }
+
+.social-links{padding:30px 5.5%;background:var(--cream);display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid var(--line)}.social-label{font-size:9px;font-weight:700;letter-spacing:2px;color:#258d96}.social-links-list{display:flex;align-items:center;gap:12px}.social-links-list a{display:flex;align-items:center;gap:9px;padding:12px 15px;border:1px solid #b9dfe2;color:var(--forest);font-size:11px;font-weight:600;transition:background .2s,color .2s}.social-links-list a:hover{background:var(--forest);color:white}.tripadvisor-mark{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:#34a853;color:white;font-size:9px;font-weight:800}@media(max-width:680px){.social-links{padding:26px 6%;align-items:flex-start;flex-direction:column;gap:16px}.social-links-list{width:100%;gap:8px}.social-links-list a{flex:1;justify-content:center;padding:11px 8px;gap:6px}.social-links-list a svg:last-child{display:none}}
